@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+  <!-- a P cut from a page, its corner folded over; the same as engine/apps/make_icons.py -->
+  <path fill="#3B82F6" fill-rule="evenodd" d="M9.5 0H32V17H49V35.5Q49 40 44.5 40H18V51Q18 54 15 54H8Q5 54 5 51V4.5Q5 0 9.5 0ZM18 22V28Q18 29 19 29H35Q36 29 36 28V22Q36 21 35 21H19Q18 21 18 22Z"/>
+  <path fill="#FF8A3D" d="M36 0L49 13H36Z"/>
+</svg>
