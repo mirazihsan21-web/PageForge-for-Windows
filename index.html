@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageForge for Windows</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2054%2054%22%3E%3Cpath%20fill%3D%22%233B82F6%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9.5%200H32V17H49V35.5Q49%2040%2044.5%2040H18V51Q18%2054%2015%2054H8Q5%2054%205%2051V4.5Q5%200%209.5%200ZM18%2022V28Q18%2029%2019%2029H35Q36%2029%2036%2028V22Q36%2021%2035%2021H19Q18%2021%2018%2022Z%22/%3E%3Cpath%20fill%3D%22%23FF8A3D%22%20d%3D%22M36%200L49%2013H36Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1226);--ink:light-dark(#0c1630,#eef2fb);--dim:light-dark(#4a5670,#a9b4cc);--blue:#3B82F6;--deep:light-dark(#1f5fd1,#1b3f8f);--fold:#FF8A3D;--line:light-dark(#dfe6f2,#22305a);--card:light-dark(#f3f7fe,#111c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:light-dark(#fff,#0a1226);color:var(--ink);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{color:var(--ink);font:700 22px "Familjen Grotesk",sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.92}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 17px "Familjen Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--fold);color:#1a0d02}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{background:var(--blue);color:#fff;padding-top:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p.lead{font-size:clamp(18px,2vw,21px);margin:22px 0 28px;max-width:34em;color:#eaf1ff}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:#d7e4ff;font-size:14px}
+.hero::after{content:"";position:absolute;right:0;bottom:0;width:clamp(70px,9vw,120px);aspect-ratio:1;background:linear-gradient(315deg,var(--fold) 50%,transparent 50%);pointer-events:none}
+/* the app window */
+.win{background:#202020;color:#ececec;border-radius:14px;box-shadow:0 30px 60px -20px rgba(4,16,48,.65),0 0 0 1px rgba(255,255,255,.08);font:13.5px/1.4 "Segoe UI",system-ui,sans-serif;max-width:470px;margin-left:auto;width:100%}
+.win .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px}
+.win .bar span{margin-left:auto;letter-spacing:14px;color:#9c9c9c}
+.win .body{padding:4px 12px 12px;display:grid;gap:10px}
+.panel{background:#2b2b2b;border-radius:10px;padding:12px 14px}
+.panel h4{margin:0 0 6px;font:700 11px "Segoe UI",sans-serif;color:#9c9c9c}
+.ram{display:flex;align-items:baseline;gap:12px}
+.ram strong{font-size:30px;font-weight:600;color:#3ddc84;line-height:1}
+.meter{height:8px;border-radius:4px;background:#3a3a3a;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:82%;background:#3ddc84;border-radius:4px;transition:width 1.4s ease}
+.apps{display:grid;gap:7px;margin-top:4px}
+.apps div{display:grid;grid-template-columns:16px minmax(0,1fr) 62px 104px;gap:8px;align-items:center}
+.apps b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apps em{font-style:normal;color:#9c9c9c;text-align:right}
+.apps span{color:#9c9c9c;white-space:nowrap}
+.tick{width:14px;height:14px;border-radius:3px;background:#4cc2ff;display:grid;place-items:center}
+.tick::after{content:"";width:7px;height:4px;border:2px solid #111;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.log{display:grid;gap:5px;color:#9c9c9c}
+.log div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px}
+.log .new{color:#ececec;animation:in .6s ease 1.2s both}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.note{font-size:13px;color:#d7e4ff;margin-top:10px;text-align:right}
+/* results */
+.watch{background:var(--bg)}
+.watch .wrap{display:grid;gap:22px}
+.watch p{color:var(--dim);max-width:44em}
+.watch video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#0c1630;border:1px solid var(--line);box-shadow:0 18px 50px rgba(12,22,48,.18)}
+.results .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.results p{color:var(--dim);margin-top:16px}
+.test{border-top:2px solid var(--line);padding-block:20px}
+.test:first-child{border-top:0;padding-top:0}
+.test h3{margin-bottom:14px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) 104px;gap:12px;align-items:center;margin-block:8px;font-size:15px}
+.row .track{height:28px;background:var(--card);border-radius:6px;overflow:hidden}
+.row .track i{display:block;height:100%;border-radius:6px;background:var(--dim)}
+.row.pf .track i{background:var(--blue)}
+.row b{font:700 20px "Familjen Grotesk",sans-serif;text-align:right}
+.row.pf b{color:var(--blue)}
+.fine{font-size:14px;color:var(--dim);margin-top:6px}
+/* how */
+.how{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
+.step{background:var(--bg);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.step svg{display:block;margin-bottom:16px}
+.step p{color:var(--dim);margin-top:10px}
+.alone{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.alone span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.alone strong{margin-right:6px}
+/* devs */
+.dev{background:var(--deep);color:#fff}
+.dev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.dev p{color:#dce7ff;margin-top:16px}
+.dev ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.dev li{padding-left:26px;position:relative}
+.dev li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;background:linear-gradient(225deg,var(--fold) 50%,#fff 50%);border-radius:2px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.big div{background:rgba(255,255,255,.1);border-radius:16px;padding:22px}
+.big b{display:block;font:700 clamp(34px,4.5vw,52px)/1 "Familjen Grotesk",sans-serif}
+.big span{display:block;margin-top:8px;color:#dce7ff;font-size:15px}
+pre{background:#0a1226;color:#e6edff;border-radius:12px;padding:16px;margin:20px 0 0;font:14px/1.6 Consolas,monospace}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{cursor:pointer;font:700 19px "Familjen Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--dim);margin-top:10px}
+.req{margin-top:28px;background:var(--card);border-radius:16px;padding:22px}
+.req h3{margin-bottom:10px}
+.req p{color:var(--dim);font-size:15px}
+/* end */
+.end{background:var(--blue);color:#fff;text-align:center}
+.end p{color:#eaf1ff;margin:16px auto 28px;max-width:36em}.end .warn{font-size:14px;margin:22px auto 0;color:#dce7ff}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.results .wrap,.dev .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}.win{margin:0 auto}.steps{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:480px){.apps div{grid-template-columns:16px minmax(0,1fr) 54px 84px;gap:6px}.row{grid-template-columns:92px minmax(0,1fr) 84px}.row b{font-size:17px}.big{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b><svg width="30" height="30" viewBox="0 0 54 54" aria-hidden="true"><path fill="#3B82F6" fill-rule="evenodd" d="M9.5 0H32V17H49V35.5Q49 40 44.5 40H18V51Q18 54 15 54H8Q5 54 5 51V4.5Q5 0 9.5 0ZM18 22V28Q18 29 19 29H35Q36 29 36 28V22Q36 21 35 21H19Q18 21 18 22Z"/><path fill="#FF8A3D" d="M36 0L49 13H36Z"/></svg>PageForge</b>
+  <a class="l" href="#watch">Video</a>
+  <a class="l" href="#results">Results</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#developers">For developers</a>
+  <a class="l" href="#faq">Questions</a>
+  <a class="btn main" style="min-height:40px;padding:0 16px;font-size:15px" href="https://github.com/mirazihsan21-web/PageForge-for-Windows/releases/latest/download/PageForge-1.16.2-win64.msi">Download</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Keep the app you’re using fast.</h1>
+      <p class="lead">Apps you haven’t touched in an hour still hold gigabytes of RAM and burn processor time. PageForge has them make room for the one in front of you, before your PC starts to stutter.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/mirazihsan21-web/PageForge-for-Windows/releases/latest/download/PageForge-1.16.2-win64.msi">Download for Windows</a>
+        <a class="btn ghost" href="#watch">Watch the demo</a>
+      </div>
+      <small>Version 1.16.2, 9 MB, for Windows 11 (64-bit). Runs on your own PC, with no account and no cloud.</small>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="The PageForge window: RAM bar, the list of apps with their state, and what it did">
+        <div class="bar"><svg width="16" height="16" viewBox="0 0 54 54" aria-hidden="true"><path fill="#3B82F6" fill-rule="evenodd" d="M9.5 0H32V17H49V35.5Q49 40 44.5 40H18V51Q18 54 15 54H8Q5 54 5 51V4.5Q5 0 9.5 0ZM18 22V28Q18 29 19 29H35Q36 29 36 28V22Q36 21 35 21H19Q18 21 18 22Z"/><path fill="#FF8A3D" d="M36 0L49 13H36Z"/></svg>PageForge<span>–▢✕</span></div>
+        <div class="body">
+          <div class="panel">
+            <h4>RAM</h4>
+            <div class="ram"><strong id="pct">82%</strong><span id="free">used, 2.9 GB of 15.8 GB free</span></div>
+            <div class="meter"><i id="meter"></i></div>
+          </div>
+          <div class="panel">
+            <h4>YOUR APPS</h4>
+            <div class="apps" id="apps"></div>
+          </div>
+          <div class="panel">
+            <h4>WHAT IT DID</h4>
+            <div class="log">
+              <div class="new"><span>Today 14:02</span><span>Took 1.4 GB from Photo editor, idle for 41 min</span></div>
+              <div><span>Today 13:58</span><span>Processor full: File sync gives way</span></div>
+              <div><span>Today 13:31</span><span>Took 610 MB from Chat, idle for 26 min</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Example window with sample apps</p>
+    </div>
+  </div>
+</header>
+
+<section class="watch band" id="watch">
+  <div class="wrap">
+    <h2>See how it works inside.</h2>
+    <p>A 3½-minute walk through the parts under the hood: how memory is moved out and brought back, the cache that compresses instead of deleting, and the tests that prove it.</p>
+    <video controls preload="metadata" playsinline poster="media/poster.jpg" aria-label="PageForge demo video, with captions">
+      <source src="media/pageforge-demo.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="results band" id="results">
+  <div class="wrap">
+    <div>
+      <h2>Measured where it hurts: the slowest moments.</h2>
+      <p>Average speed hides stutter. These tests count the slowest 1% of the steps of the app in use, while something else on the PC suddenly wants everything. Shorter is better.</p>
+      <p class="fine">Measured on a 16 GB laptop with test programs. Results on other PCs will differ; with plenty of free RAM and processor, there is little to win.</p>
+    </div>
+    <div>
+      <div class="test">
+        <h3>Another program suddenly takes all the free RAM</h3>
+        <div class="row"><span>Windows alone</span><div class="track"><i style="width:100%"></i></div><b>4.3 ms</b></div>
+        <div class="row pf"><span>With PageForge</span><div class="track"><i style="width:2.1%"></i></div><b>0.09 ms</b></div>
+      </div>
+      <div class="test">
+        <h3>Another app fills every processor core</h3>
+        <div class="row"><span>Windows alone</span><div class="track"><i style="width:100%"></i></div><b>14–16 ms</b></div>
+        <div class="row pf"><span>With PageForge</span><div class="track"><i style="width:22%"></i></div><b>3–4 ms</b></div>
+        <p class="fine">For apps that work in several processes, as browsers do. An app that is a single process gains little: Windows already favours it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2>It works from the moment you sign in.</h2>
+    <div class="steps">
+      <div class="step">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="30" height="38" rx="5" fill="var(--blue)"/><rect x="22" y="6" width="30" height="38" rx="5" fill="var(--fold)" opacity=".9"/><path d="M30 26h14M37 19l7 7-7 7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Idle apps lend their RAM</h3>
+        <p>When less than 40% of your RAM is free, the app you haven’t used for longest gives its memory up, then the next. Nothing closes and nothing is lost: Windows keeps that memory until another program actually needs it.</p>
+      </div>
+      <div class="step">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="30" width="10" height="20" rx="3" fill="var(--dim)"/><rect x="23" y="18" width="10" height="32" rx="3" fill="var(--dim)"/><rect x="40" y="6" width="10" height="44" rx="3" fill="var(--blue)"/></svg>
+        <h3>Busy apps give way</h3>
+        <p>When the processor is 85% full or more, a background app that takes a large share gets a priority just below normal. It still gets all the time nobody else wants, and returns to full speed the moment you go to it.</p>
+      </div>
+      <div class="step">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="44" height="34" rx="5" fill="var(--blue)"/><path d="M18 50h20" stroke="var(--dim)" stroke-width="4" stroke-linecap="round"/><path d="M20 26l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Come back, and it’s ready</h3>
+        <p>When you switch to an app that lent its memory, PageForge loads it back ahead while the window comes up. An app that needs its memory straight back is noted and left alone after that.</p>
+      </div>
+    </div>
+    <div class="alone"><strong>Always left alone:</strong>
+      <span>the app in front</span><span>apps used in the last 5 minutes</span><span>apps playing sound</span><span>full-screen games and films</span><span>programs run as administrator</span><span>parts of Windows</span><span>any app you untick</span>
+    </div>
+  </div>
+</section>
+
+<section class="dev band" id="developers">
+  <div class="wrap">
+    <div>
+      <h2>For developers: a Redis-compatible cache that bends instead of breaking.</h2>
+      <p>PageForge includes a cache that speaks the Redis protocol and runs as a native Windows service, without Docker or WSL. When RAM gets tight it compresses the values nobody is reading, and can move cold ones to the disk, where most caches would start deleting keys.</p>
+      <ul>
+        <li>Works with your existing Redis clients and libraries</li>
+        <li>Strings, lists, hashes, sets, sorted sets, streams and Lua scripts</li>
+        <li>Snapshots and an append-only log, so data survives restarts and crashes</li>
+        <li>Listens on this PC only by default</li>
+      </ul>
+      <pre>redis-cli -p 6380 SET greeting "hello"
+redis-cli -p 6380 GET greeting</pre>
+    </div>
+    <div class="big">
+      <div><b>120 → 44 MB</b><span>Cache size when another program grabbed 6 GB of RAM, in about 0.1 s</span></div>
+      <div><b>0 keys lost</b><span>Every value read back byte for byte afterwards</span></div>
+      <div><b>4–5×</b><span>Faster reads of lists and hashes kept on the disk, since version 1.16</span></div>
+      <div><b>No Docker</b><span>One installer; the cache starts with Windows as a service</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Questions people ask</h2>
+      <div class="req">
+        <h3>What you need</h3>
+        <p>Windows 11, 64-bit (tested); Windows 10 should work but is not tested yet. About 30 MB of RAM for PageForge itself. Most useful on PCs with 8 to 16 GB of RAM and many apps open.</p>
+      </div>
+    </div>
+    <div>
+      <details open><summary>Will I notice it?</summary><p>When your PC is under pressure, yes: fewer stalls when a big program starts or something fills the processor. When there’s plenty of RAM and processor to spare, it does next to nothing, on purpose.</p></details>
+      <details><summary>Does it close my apps or lose my work?</summary><p>No. It never closes anything. An app that lent its RAM keeps every byte; Windows compresses it or keeps it aside, and gives it back as soon as the app touches it.</p></details>
+      <details><summary>Can I stop it from touching an app?</summary><p>Yes. Untick the app in the PageForge window and it is never touched again, or switch the help off with one tick box. The window also shows what was done and when.</p></details>
+      <details><summary>Does it send anything to the internet?</summary><p>No. It runs on your PC only, with no account and no cloud. The cache listens on this computer only unless you change that.</p></details>
+      <details><summary>Do I need the cache to use the RAM help?</summary><p>No. The help for your apps works on its own; the cache is there for developers who want it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end band" id="get">
+  <div class="wrap">
+    <h2>Try PageForge on your PC.</h2>
+    <p>PageForge sits by the clock, starts with Windows and keeps the app you’re using in front of the queue.</p>
+    <a class="btn main" href="https://github.com/mirazihsan21-web/PageForge-for-Windows/releases/latest/download/PageForge-1.16.2-win64.msi">Download PageForge 1.16.2</a>
+    <p class="warn">The installer isn’t signed yet. If Windows says “Windows protected your PC”, choose More info, then Run anyway. PCs with Smart App Control switched on block it until PageForge is in the Microsoft Store. <a href="https://github.com/mirazihsan21-web/PageForge-for-Windows">Release notes and checksum</a></p>
+  </div>
+</section>
+
+<footer><span>PageForge for Windows</span><a href="https://github.com/mirazihsan21-web/PageForge-for-Windows">Downloads on GitHub</a><span>Version 1.16.2</span></footer>
+
+<script>
+{
+  const apps = [
+    ["Browser", "1.9 GB", "In use"],
+    ["Code editor", "1.2 GB", "Used lately"],
+    ["Photo editor", "1.4 GB", "Idle 41 min"],
+    ["File sync", "220 MB", "Busy, gives way"],
+    ["Chat", "610 MB", "Idle 26 min"]
+  ];
+  document.getElementById("apps").innerHTML = apps.map(([n, mb, s]) =>
+    `<div><i class="tick"></i><b>${n}</b><em>${mb}</em><span>${s}</span></div>`).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const done = () => {
+    document.getElementById("meter").style.width = "73%";
+    document.getElementById("pct").textContent = "73%";
+    document.getElementById("free").textContent = "used, 4.3 GB of 15.8 GB free";
+  };
+  if (still) done(); else setTimeout(done, 1200);
+}
+</script>
+</body>
+</html>
